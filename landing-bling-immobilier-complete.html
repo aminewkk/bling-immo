@@ -1,0 +1,3380 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bling Immobilier — Groupe Immobilier Premium Casablanca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Corinthia:wght@700&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --noir-footer: #0f0c0e;
+  --charcoal-deep: #1a1617;
+  --charcoal: #231e20;
+  --charcoal-card: #2d2829;
+  --white-warm: #fdfcfa;
+  --white: #FFFFFF;
+  --gold: #af8138;
+  --gold-dark: #8c6630;
+  --gold-light: #d4a853;
+  --gold-muted: rgba(175, 129, 56, 0.2);
+  --whatsapp: #25D366;
+  --linkedin: #0A66C2;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--charcoal-deep);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* ========== SCROLL PROGRESS BAR ========== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  width: 0%;
+  z-index: 10000;
+  transition: width 0.1s linear, opacity 0.3s ease;
+}
+.scroll-progress.hidden { opacity: 0; }
+
+/* ========== NAVBAR ========== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 56px;
+  background: transparent;
+  transition: background 0.4s ease, padding 0.3s ease, box-shadow 0.4s ease;
+}
+
+.navbar.scrolled {
+  background: rgba(26, 22, 23, 0.98);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 18px 56px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  border-bottom: 1px solid rgba(175, 129, 56, 0.12);
+}
+
+.navbar-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1;
+}
+
+.navbar-logo-bling {
+  font-family: 'Corinthia', cursive;
+  font-weight: 700;
+  font-size: 32px;
+  color: var(--white);
+}
+
+.navbar-logo-immobilier {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  margin-top: -2px;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.navbar-links a {
+  font-weight: 300;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  transition: color 0.2s ease;
+}
+
+.navbar-links a:hover { color: var(--gold); }
+
+.navbar-cta {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--white);
+  background: var(--gold);
+  border: none;
+  padding: 10px 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.navbar-cta:hover {
+  background: var(--gold-light);
+  box-shadow: 0 4px 16px rgba(175, 129, 56, 0.3);
+}
+
+/* Mobile menu */
+.navbar-hamburger {
+  display: none;
+  width: 32px;
+  height: 32px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+.navbar-hamburger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--white);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* ========== HERO ========== */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 800px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  z-index: 0;
+}
+
+.hero-bg-left {
+  background: url('images/hero-bousko.png') center/cover no-repeat;
+}
+
+.hero-bg-right {
+  background: url('images/hero-offices.jpeg') center/cover no-repeat;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(35,30,32,0.3) 0%, rgba(35,30,32,0.75) 40%, rgba(35,30,32,0.75) 60%, rgba(35,30,32,0.3) 100%),
+    linear-gradient(180deg, rgba(26,22,23,0.4) 0%, transparent 30%, transparent 70%, rgba(26,22,23,0.6) 100%);
+  z-index: 1;
+}
+
+.hero-seam {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent 5%, var(--gold) 20%, var(--gold) 80%, transparent 95%);
+  opacity: 0.6;
+  z-index: 2;
+}
+
+.hero-deco {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-deco::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: repeating-linear-gradient(-45deg, transparent, transparent 160px, rgba(175, 129, 56, 0.04) 160px, rgba(175, 129, 56, 0.04) 161px);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 32px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero-kicker {
+  font-weight: 300;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInUp 0.8s ease forwards 0.3s;
+}
+
+.hero-title {
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fadeInUp 1s ease forwards 0.5s;
+}
+
+.hero-title-bling {
+  font-family: 'Corinthia', cursive;
+  font-weight: 700;
+  font-size: clamp(64px, 10vw, 96px);
+  color: var(--white);
+  display: block;
+  line-height: 0.9;
+}
+
+.hero-title-immobilier {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  font-size: clamp(24px, 3vw, 36px);
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  display: block;
+  margin-top: 4px;
+}
+
+.hero-line {
+  width: 100px;
+  height: 1.5px;
+  background: var(--gold);
+  margin: 0 auto 28px;
+  opacity: 0;
+  animation: lineGrow 0.6s ease forwards 0.9s;
+}
+
+@keyframes lineGrow {
+  from { width: 0; opacity: 0; }
+  to { width: 100px; opacity: 1; }
+}
+
+.hero-subtitle {
+  font-weight: 300;
+  font-size: clamp(16px, 1.8vw, 20px);
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.7;
+  max-width: 560px;
+  margin-bottom: 40px;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInUp 0.8s ease forwards 0.8s;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInUp 0.8s ease forwards 1s;
+}
+
+.cta-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 36px;
+  text-decoration: none;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.cta-card--primary {
+  background: var(--gold);
+  color: var(--white);
+}
+
+.cta-card--primary:hover {
+  background: var(--gold-light);
+  box-shadow: 0 8px 28px rgba(175, 129, 56, 0.35);
+  transform: translateY(-2px);
+}
+
+.cta-card--secondary {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+
+.cta-card--secondary:hover {
+  background: rgba(175, 129, 56, 0.08);
+  box-shadow: 0 8px 28px rgba(175, 129, 56, 0.15);
+  transform: translateY(-2px);
+}
+
+.cta-card-title {
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+.cta-card-sub {
+  font-weight: 300;
+  font-size: 11px;
+  opacity: 0.7;
+  letter-spacing: 0.04em;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero band */
+.hero-band {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  background: rgba(26, 22, 23, 0.95);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 24px 0;
+  border-top: 1px solid rgba(175, 129, 56, 0.15);
+}
+
+.hero-band-inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+.band-item {
+  text-align: center;
+  padding: 8px 16px;
+  position: relative;
+}
+
+.band-item + .band-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 15%;
+  height: 70%;
+  width: 1px;
+  background: rgba(175, 129, 56, 0.3);
+}
+
+.band-item-value {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.band-item-label {
+  font-weight: 300;
+  font-size: 11px;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  animation: fadeInUp 0.8s ease forwards 2.5s;
+}
+
+.scroll-text {
+  font-size: 9px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.scroll-line {
+  position: relative;
+  width: 1px;
+  height: 40px;
+  background: rgba(175, 129, 56, 0.3);
+  overflow: visible;
+}
+
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: scrollDot 2s ease-in-out infinite;
+}
+
+@keyframes scrollDot {
+  0% { top: -4px; opacity: 0.4; }
+  50% { top: 40px; opacity: 1; }
+  100% { top: -4px; opacity: 0.4; }
+}
+
+/* ========== SECTION TRANSITIONS ========== */
+.section-transition-dark {
+  height: 32px;
+  background: linear-gradient(180deg, var(--white-warm) 0%, var(--charcoal-deep) 100%);
+}
+.section-transition-light {
+  height: 32px;
+  background: linear-gradient(180deg, var(--charcoal-deep) 0%, var(--white-warm) 100%);
+}
+
+/* ========== LA MARQUE ========== */
+.la-marque {
+  position: relative;
+  padding: 120px 48px;
+  background: var(--white-warm);
+  color: var(--charcoal-deep);
+  overflow: hidden;
+}
+
+.la-marque::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 40% 20%, rgba(26,22,23,0.015) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(26,22,23,0.01) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.marque-intro {
+  max-width: 700px;
+  margin: 0 auto 80px;
+  text-align: center;
+  position: relative;
+}
+
+.section-kicker {
+  font-weight: 300;
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-weight: 700;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.15;
+  margin-bottom: 24px;
+}
+
+.gold-line {
+  width: 80px;
+  height: 2px;
+  background: var(--gold);
+  margin: 0 auto 24px;
+}
+
+.section-subtitle {
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.marque-paragraph {
+  font-weight: 400;
+  font-size: 18px;
+  color: rgba(26, 22, 23, 0.65);
+  line-height: 1.8;
+}
+
+.marque-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  max-width: 1280px;
+  margin: 0 auto;
+  align-items: start;
+  position: relative;
+}
+
+.marque-quote-block {
+  position: relative;
+  padding: 48px 40px;
+}
+
+.big-b {
+  position: absolute;
+  top: -40px;
+  left: -20px;
+  font-family: 'Corinthia', cursive;
+  font-weight: 700;
+  font-size: 320px;
+  color: rgba(175, 129, 56, 0.08);
+  line-height: 0.8;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.quote-content {
+  position: relative;
+  z-index: 1;
+}
+
+.quote-mark {
+  font-family: 'Corinthia', cursive;
+  font-weight: 700;
+  font-size: 80px;
+  color: var(--gold);
+  line-height: 0.5;
+  display: block;
+  margin-bottom: 16px;
+  opacity: 0.7;
+}
+
+.quote-text {
+  font-weight: 500;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--charcoal-deep);
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.quote-signature {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.quote-signature-line {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.quote-signature-text {
+  font-weight: 300;
+  font-size: 14px;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+}
+
+.values-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.value-item {
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(175, 129, 56, 0.12);
+  transition: transform 0.25s ease;
+  cursor: default;
+}
+
+.value-item:first-child { padding-top: 0; }
+.value-item:last-child { border-bottom: none; }
+.value-item:hover { transform: translateX(4px); }
+.value-item:hover .value-title { color: var(--gold); }
+
+.value-number {
+  font-weight: 300;
+  font-size: 11px;
+  color: rgba(175, 129, 56, 0.4);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.value-title {
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--charcoal-deep);
+  margin-bottom: 8px;
+  transition: color 0.25s ease;
+}
+
+.value-text {
+  font-weight: 400;
+  font-size: 15px;
+  color: rgba(26, 22, 23, 0.6);
+  line-height: 1.7;
+}
+
+/* Stats band */
+.stats-band {
+  background: var(--charcoal-deep);
+  padding: 64px 48px;
+}
+
+.stats-inner {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  max-width: 1280px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.stat-item {
+  position: relative;
+  padding: 16px 20px;
+}
+
+.stat-item + .stat-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 15%;
+  height: 70%;
+  width: 1px;
+  background: rgba(175, 129, 56, 0.15);
+}
+
+.stat-number {
+  font-weight: 700;
+  font-size: clamp(32px, 3.5vw, 44px);
+  color: var(--gold);
+  line-height: 1.2;
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label-1 {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.stat-label-2 {
+  font-weight: 300;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ========== NOS PROJETS ========== */
+.projets {
+  position: relative;
+  padding: 120px 48px;
+  background: var(--charcoal-deep);
+  overflow: hidden;
+}
+
+.projets::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(-45deg, transparent, transparent 240px, rgba(175, 129, 56, 0.015) 240px, rgba(175, 129, 56, 0.015) 241px);
+  pointer-events: none;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 80px;
+  position: relative;
+}
+
+.cards-wrapper {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+  max-width: 1280px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+.project-card {
+  position: relative;
+  min-height: 580px;
+  overflow: hidden;
+  border: 1px solid rgba(175, 129, 56, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  cursor: pointer;
+  transition: border-color 0.4s ease;
+}
+
+.project-card:hover { border-color: var(--gold); }
+
+.project-card-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s ease;
+  z-index: 0;
+}
+
+.project-card:hover .project-card-bg { transform: scale(1.03); }
+
+.project-card--bousko .project-card-bg {
+  background-image: url('images/hero-bousko.png');
+}
+
+.project-card--bousko .project-card-overlay {
+  background: linear-gradient(0deg, rgba(35,30,32,0.95) 0%, rgba(35,30,32,0.7) 40%, transparent 70%);
+}
+
+.project-card--offices .project-card-bg {
+  background-image: url('images/hero-offices.jpeg');
+}
+
+.project-card--offices .project-card-overlay {
+  background: linear-gradient(0deg, rgba(26,22,23,0.95) 0%, rgba(26,22,23,0.7) 40%, transparent 70%);
+}
+
+.project-card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transition: opacity 0.4s ease;
+}
+
+.project-card:hover .project-card-overlay { opacity: 0.85; }
+
+.card-badge {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 5;
+  background: var(--gold);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+}
+
+.card-content {
+  position: relative;
+  z-index: 5;
+  padding: 40px;
+}
+
+.card-logo-bling {
+  font-family: 'Corinthia', cursive;
+  font-weight: 700;
+  font-size: 42px;
+  color: var(--white);
+  line-height: 1;
+  display: block;
+}
+
+.card-logo-sub {
+  font-weight: 300;
+  font-size: 16px;
+  color: var(--gold);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  display: block;
+  margin-top: -2px;
+}
+
+.card-line {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  margin: 16px 0;
+}
+
+.card-desc {
+  font-weight: 300;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  max-width: 380px;
+}
+
+.card-details {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.card-details li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 400;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.card-details li svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.card-cta {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--white);
+  background: var(--gold);
+  border: none;
+  padding: 14px 32px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-cta:hover {
+  background: var(--gold-light);
+  box-shadow: 0 6px 24px rgba(175, 129, 56, 0.3);
+}
+
+.center-separator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 32px;
+  gap: 12px;
+  position: relative;
+  z-index: 10;
+}
+
+.sep-line-top, .sep-line-bottom {
+  width: 1px;
+  height: 80px;
+  background: linear-gradient(180deg, transparent, var(--gold), transparent);
+}
+
+.sep-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--charcoal-deep);
+}
+
+.sep-circle span {
+  font-family: 'Corinthia', cursive;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.sep-plus {
+  font-weight: 300;
+  font-size: 20px;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.gold-band {
+  background: var(--gold);
+  padding: 28px 48px;
+  margin-top: 80px;
+  text-align: center;
+}
+
+.gold-band-label {
+  font-weight: 300;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.gold-band-pillars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.gold-band-pillar {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.gold-band-dot {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ========== NOS VALEURS ========== */
+.valeurs {
+  position: relative;
+  padding: 120px 48px 0;
+  background: var(--white-warm);
+  color: var(--charcoal-deep);
+  overflow: hidden;
+}
+
+.valeurs::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(26,22,23,0.01) 0px, rgba(26,22,23,0.01) 1px, transparent 1px, transparent 200px),
+    repeating-linear-gradient(0deg, rgba(26,22,23,0.008) 0px, rgba(26,22,23,0.008) 1px, transparent 1px, transparent 200px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.value-card {
+  background: var(--white);
+  padding: 40px 32px;
+  border-top: 2px solid var(--gold);
+  border-left: 1px solid rgba(26, 22, 23, 0.08);
+  border-right: 1px solid rgba(26, 22, 23, 0.08);
+  border-bottom: 1px solid rgba(26, 22, 23, 0.08);
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.value-card:hover {
+  box-shadow: 0 8px 32px rgba(26, 22, 23, 0.06), 0 2px 8px rgba(175, 129, 56, 0.08);
+}
+
+.value-bg-number {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  font-weight: 700;
+  font-size: 96px;
+  color: rgba(26, 22, 23, 0.04);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.value-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.value-icon svg {
+  width: 48px;
+  height: 48px;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s ease;
+}
+
+.value-card:hover .value-icon svg { transform: rotate(5deg); }
+
+.value-icon-line {
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+  margin: 0 auto 24px;
+}
+
+.value-card-title {
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--charcoal-deep);
+  margin-bottom: 16px;
+}
+
+.value-card-text {
+  font-weight: 400;
+  font-size: 15px;
+  color: rgba(26, 22, 23, 0.6);
+  line-height: 1.8;
+}
+
+/* Quote block */
+.quote-block {
+  position: relative;
+  background: var(--charcoal-deep);
+  padding: 64px 80px;
+  margin-top: 80px;
+  border: 1px solid rgba(175, 129, 56, 0.25);
+  text-align: center;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  overflow: hidden;
+}
+
+.quote-block .quote-mark-bg {
+  position: absolute;
+  top: 20px;
+  left: 40px;
+  font-family: 'Corinthia', cursive;
+  font-weight: 700;
+  font-size: 120px;
+  color: rgba(175, 129, 56, 0.15);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.quote-block-text {
+  font-weight: 500;
+  font-style: italic;
+  font-size: clamp(18px, 2.2vw, 24px);
+  color: var(--white);
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 auto 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.quote-line-center {
+  width: 80px;
+  height: 1px;
+  background: var(--gold);
+  margin: 0 auto 20px;
+}
+
+.quote-attribution {
+  font-weight: 300;
+  font-size: 14px;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+}
+
+/* ========== POURQUOI BLING ========== */
+.argumentaire-section {
+  padding: 120px 5%;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: var(--charcoal-deep);
+}
+
+.argument-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  margin-bottom: 120px;
+}
+
+.argument-row:last-child { margin-bottom: 0; }
+
+.argument-row.reversed .argument-image { order: 2; }
+.argument-row.reversed .argument-content { order: 1; }
+
+.image-frame {
+  position: relative;
+  border: 1px solid var(--gold);
+  overflow: hidden;
+}
+
+.image-frame img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+}
+
+.image-frame .corner-deco {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+}
+
+.image-frame .corner-deco::before,
+.image-frame .corner-deco::after {
+  content: '';
+  position: absolute;
+  background: var(--gold);
+}
+
+.image-frame .corner-deco.top-left { top: -1px; left: -1px; }
+.image-frame .corner-deco.top-left::before { top: 0; left: 0; width: 40px; height: 2px; }
+.image-frame .corner-deco.top-left::after { top: 0; left: 0; width: 2px; height: 40px; }
+
+.image-frame .corner-deco.bottom-right { bottom: -1px; right: -1px; }
+.image-frame .corner-deco.bottom-right::before { bottom: 0; right: 0; width: 40px; height: 2px; }
+.image-frame .corner-deco.bottom-right::after { bottom: 0; right: 0; width: 2px; height: 40px; }
+
+.argument-number {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.argument-title {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 16px;
+  letter-spacing: -0.3px;
+}
+
+.argument-line {
+  width: 60px;
+  height: 2px;
+  background: var(--gold);
+  margin-bottom: 24px;
+}
+
+.argument-description {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: #a09a96;
+  margin-bottom: 32px;
+}
+
+.argument-badges {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  background: transparent;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.badge:hover {
+  background: var(--gold);
+  color: var(--charcoal-deep);
+}
+
+/* ========== GALERIE ========== */
+.galerie {
+  position: relative;
+  padding: 120px 48px 0;
+  background: var(--white-warm);
+  color: var(--charcoal-deep);
+  overflow: hidden;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  margin: 48px 0 56px;
+}
+
+.tab-btn {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: rgba(26, 22, 23, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: none;
+  border: none;
+  padding: 8px 0;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.tab-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+.tab-btn.active {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.tab-btn.active::after { width: 100%; }
+.tab-btn:hover { color: var(--gold); }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr auto;
+  gap: 6px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border: 0.5px solid rgba(175, 129, 56, 0.6);
+  cursor: pointer;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.gallery-item--large {
+  grid-column: 1 / 2;
+  grid-row: 1 / 3;
+}
+
+.gallery-item--full {
+  grid-column: 1 / -1;
+  grid-row: 3 / 4;
+  max-height: 320px;
+}
+
+.gallery-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(175, 129, 56, 0.85);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 5px 12px;
+  z-index: 3;
+}
+
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 22, 23, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.35s ease;
+  z-index: 2;
+}
+
+.gallery-item:hover .gallery-overlay { background: rgba(26, 22, 23, 0.75); }
+.gallery-item:hover img { transform: scale(1.04); }
+
+.gallery-icon {
+  width: 32px;
+  height: 32px;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.3s ease 0.1s, transform 0.3s ease 0.1s;
+}
+
+.gallery-icon svg {
+  width: 32px;
+  height: 32px;
+  stroke: var(--gold);
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gallery-item:hover .gallery-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gallery-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--gold);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: center;
+  padding: 8px 20px;
+  transform: translateY(100%);
+  transition: transform 0.35s ease;
+}
+
+.gallery-item:hover .gallery-label { transform: translateY(0); }
+
+/* Ticker band */
+.ticker-band {
+  background: var(--charcoal-deep);
+  padding: 20px 0;
+  overflow: hidden;
+  margin-top: 80px;
+}
+
+.ticker-track {
+  display: flex;
+  animation: tickerScroll 30s linear infinite;
+  white-space: nowrap;
+}
+
+.ticker-text {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  padding-right: 48px;
+  flex-shrink: 0;
+}
+
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ========== CONTACT ========== */
+.contact {
+  position: relative;
+  padding: 120px 48px;
+  background: var(--charcoal-deep);
+  overflow: hidden;
+}
+
+.contact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(-45deg, transparent, transparent 240px, rgba(175,129,56,0.015) 240px, rgba(175,129,56,0.015) 241px);
+  pointer-events: none;
+}
+
+.project-choice {
+  max-width: 640px;
+  margin: 0 auto 48px;
+  background: var(--charcoal);
+  padding: 32px 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  position: relative;
+}
+
+.choice-card {
+  background: var(--charcoal-card);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 28px 24px;
+  cursor: pointer;
+  transition: border-color 0.3s ease, background 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  position: relative;
+}
+
+.choice-card:hover { border-color: rgba(175, 129, 56, 0.4); }
+
+.choice-card.selected {
+  border: 2px solid var(--gold);
+  background: rgba(175, 129, 56, 0.05);
+}
+
+.choice-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.choice-icon svg {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.choice-title {
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--white);
+}
+
+.choice-sub {
+  font-weight: 300;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.choice-radio {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  transition: border-color 0.3s ease;
+}
+
+.choice-card.selected .choice-radio {
+  border-color: var(--gold);
+  background: var(--gold);
+  box-shadow: inset 0 0 0 3px var(--charcoal-card);
+}
+
+.form-wrapper {
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--charcoal);
+  border: 1px solid var(--gold-muted);
+  padding: 48px;
+  position: relative;
+}
+
+.form-group { margin-bottom: 28px; }
+
+.form-label {
+  display: block;
+  font-weight: 300;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+  transition: color 0.2s ease;
+}
+
+.form-input, .form-textarea {
+  width: 100%;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--white);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 14px 16px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input::placeholder, .form-textarea::placeholder { color: rgba(255, 255, 255, 0.3); }
+.form-input:focus, .form-textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(175, 129, 56, 0.08);
+}
+.form-group:focus-within .form-label { color: var(--gold); }
+
+.form-textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.form-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 32px;
+  cursor: pointer;
+}
+
+.form-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.form-checkbox span {
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.5;
+}
+
+.btn-submit {
+  width: 100%;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--white);
+  background: var(--gold);
+  border: none;
+  padding: 18px 32px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-submit:hover {
+  background: var(--gold-dark);
+  box-shadow: 0 6px 24px rgba(175, 129, 56, 0.3);
+}
+
+.btn-submit .arrow {
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+
+.btn-submit:hover .arrow { transform: translateX(4px); }
+
+.form-note {
+  font-weight: 300;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.35);
+  margin-top: 16px;
+  text-align: center;
+}
+
+.contact-info {
+  max-width: 900px;
+  margin: 64px auto 0;
+  background: var(--charcoal);
+  padding: 48px;
+  border-top: 1px solid rgba(175, 129, 56, 0.15);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  position: relative;
+}
+
+.info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+}
+
+.info-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--gold);
+  padding: 4px 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  align-self: center;
+  margin-bottom: 4px;
+}
+
+.info-col-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.info-item svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.info-item a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.info-item a:hover { color: var(--gold); }
+
+.social-section {
+  max-width: 900px;
+  margin: 40px auto 0;
+  text-align: center;
+}
+
+.social-sep {
+  width: 80px;
+  height: 1px;
+  background: rgba(175, 129, 56, 0.2);
+  margin: 0 auto 32px;
+}
+
+.social-links {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.social-link {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, border-color 0.2s ease;
+  text-decoration: none;
+}
+
+.social-link:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.social-link svg {
+  width: 16px;
+  height: 16px;
+  fill: rgba(255, 255, 255, 0.6);
+  transition: fill 0.2s ease;
+}
+
+.social-link:hover svg { fill: var(--white); }
+
+.hours {
+  font-weight: 300;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  position: relative;
+  background: var(--noir-footer);
+  padding: 96px 56px 48px;
+  overflow: hidden;
+  border-top: 1px solid rgba(175, 129, 56, 0.2);
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(-45deg, transparent, transparent 200px, rgba(175, 129, 56, 0.03) 200px, rgba(175, 129, 56, 0.03) 201px);
+  pointer-events: none;
+}
+
+.footer-main {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 48px;
+  max-width: 1280px;
+  margin: 0 auto 48px;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.footer-logo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.footer-logo-bling {
+  font-family: 'Corinthia', cursive;
+  font-weight: 700;
+  font-size: 40px;
+  color: var(--white);
+  line-height: 1;
+}
+
+.footer-logo-immobilier {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  color: var(--gold);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.footer-desc {
+  font-weight: 300;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.7;
+  max-width: 280px;
+}
+
+.footer-social {
+  display: flex;
+  gap: 16px;
+}
+
+.social-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.social-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: rgba(255, 255, 255, 0.4);
+  transition: fill 0.2s ease;
+}
+
+.social-icon:hover svg { fill: var(--gold); }
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-column-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.footer-column-title {
+  font-size: 14px;
+  color: var(--gold);
+}
+
+.footer-column-title .brand-name { font-weight: 600; }
+.footer-column-title .brand-sub { font-weight: 300; }
+
+.footer-column-line {
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer-links a {
+  font-weight: 400;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover { color: var(--gold); }
+
+.footer-contact-title {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.footer-contact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-contact-item svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.footer-contact-item span,
+.footer-contact-item a {
+  font-weight: 400;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-contact-item a:hover { color: var(--gold); }
+
+.footer-separator {
+  width: 100%;
+  height: 0.5px;
+  background: rgba(175, 129, 56, 0.15);
+  max-width: 1280px;
+  margin: 0 auto 32px;
+  position: relative;
+}
+
+.footer-bottom {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1280px;
+  margin: 0 auto;
+  font-weight: 300;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.3);
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.footer-bottom-badges {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.footer-badge {
+  font-weight: 500;
+  font-size: 11px;
+  color: rgba(175, 129, 56, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid rgba(175, 129, 56, 0.2);
+  padding: 4px 12px;
+}
+
+.footer-legal {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-legal a {
+  color: rgba(255, 255, 255, 0.3);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-legal a:hover { color: var(--gold); }
+
+.footer-legal-sep { color: rgba(255, 255, 255, 0.15); }
+
+/* ========== FLOATING BUTTONS ========== */
+.floating-buttons {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.btn-back-to-top {
+  width: 44px;
+  height: 44px;
+  background: var(--gold);
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 12px rgba(175, 129, 56, 0.4);
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.2s ease, opacity 0.3s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.btn-back-to-top.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.btn-back-to-top:hover {
+  background: var(--gold-dark);
+  transform: scale(1.05);
+}
+
+.btn-back-to-top svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--white);
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn-whatsapp {
+  width: 60px;
+  height: 60px;
+  background: var(--whatsapp);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: whatsappPulse 6s ease-in-out infinite;
+  position: relative;
+  text-decoration: none;
+}
+
+.btn-whatsapp:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+  animation: none;
+}
+
+.btn-whatsapp svg {
+  width: 28px;
+  height: 28px;
+  fill: var(--white);
+}
+
+@keyframes whatsappPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4); }
+  50% { transform: scale(1.08); box-shadow: 0 4px 24px rgba(37, 211, 102, 0.6), 0 0 0 8px rgba(37, 211, 102, 0.15); }
+}
+
+.tooltip {
+  position: absolute;
+  right: calc(100% + 14px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--charcoal);
+  color: var(--white);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  padding: 10px 16px;
+  border: 1px solid var(--gold);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform: translateY(-50%) translateX(6px);
+}
+
+.btn-whatsapp:hover .tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.tooltip::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -7px;
+  transform: translateY(-50%) rotate(45deg);
+  width: 12px;
+  height: 12px;
+  background: var(--charcoal);
+  border-right: 1px solid var(--gold);
+  border-top: 1px solid var(--gold);
+}
+
+/* ========== POPUP MODAL ========== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 12, 14, 0.85);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.modal-overlay.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal {
+  position: relative;
+  background: var(--charcoal-card);
+  border: 1px solid var(--gold);
+  max-width: 520px;
+  width: 90%;
+  padding: 48px;
+  transform: scale(0.93);
+  transition: transform 0.4s ease-out;
+  text-align: center;
+}
+
+.modal-overlay.visible .modal { transform: scale(1); }
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  color: var(--gold);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease, transform 0.3s ease;
+}
+
+.modal-close:hover {
+  color: var(--gold-light);
+  transform: rotate(90deg);
+}
+
+.modal-badge-tag {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 6px 20px;
+  margin-bottom: 28px;
+}
+
+.modal-title {
+  font-weight: 700;
+  font-size: 28px;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+.modal-subtitle {
+  font-weight: 300;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.modal-line {
+  width: 60px;
+  height: 1.5px;
+  background: var(--gold);
+  margin: 0 auto 28px;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.modal-btn-primary {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--white);
+  background: var(--gold);
+  border: none;
+  padding: 14px 28px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.modal-btn-primary:hover { background: var(--gold-light); }
+
+.modal-btn-secondary {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--gold);
+  background: transparent;
+  border: 1px solid var(--gold);
+  padding: 14px 28px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.modal-btn-secondary:hover {
+  background: rgba(175, 129, 56, 0.1);
+  color: var(--gold-light);
+}
+
+.modal-dismiss {
+  font-weight: 300;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: 'Montserrat', sans-serif;
+  transition: color 0.2s ease;
+}
+
+.modal-dismiss:hover { color: rgba(255, 255, 255, 0.6); }
+
+/* ========== SCROLL ANIMATIONS ========== */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide-in-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  transition-delay: 0.3s;
+}
+
+.slide-in-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.slide-in-right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  transition-delay: 0.5s;
+}
+
+.slide-in-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.scale-in {
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition-delay: 0.6s;
+}
+
+.scale-in.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.stagger-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.stagger-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stagger-item:nth-child(1) { transition-delay: 0s; }
+.stagger-item:nth-child(2) { transition-delay: 0.2s; }
+.stagger-item:nth-child(3) { transition-delay: 0.4s; }
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1024px) {
+  .navbar { padding: 24px 32px; }
+  .navbar.scrolled { padding: 14px 32px; }
+  .navbar-links { display: none; }
+  .navbar-hamburger { display: flex; }
+  .hero-band-inner { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .marque-split { gap: 48px; }
+  .stats-inner { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .stat-item + .stat-item::before { display: none; }
+  .cards-wrapper { grid-template-columns: 1fr; gap: 32px; }
+  .center-separator { flex-direction: row; padding: 16px 0; }
+  .sep-line-top, .sep-line-bottom { width: 80px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .project-card { min-height: 480px; }
+  .values-grid { gap: 20px; }
+  .argument-row { gap: 50px; margin-bottom: 80px; }
+  .image-frame img { height: 320px; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .gallery-item--large { grid-column: 1 / -1; grid-row: auto; max-height: 400px; }
+  .gallery-item--full { grid-column: 1 / -1; grid-row: auto; }
+  .footer { padding: 72px 32px 40px; }
+  .footer-main { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+}
+
+@media (max-width: 768px) {
+  .navbar { padding: 20px 20px; }
+  .navbar-logo-bling { font-size: 28px; }
+  .navbar-logo-immobilier { font-size: 10px; letter-spacing: 0.25em; }
+  .hero-content { padding: 0 20px; }
+  .hero-ctas { flex-direction: column; align-items: center; gap: 12px; }
+  .cta-card { width: 100%; max-width: 280px; }
+  .hero-band-inner { grid-template-columns: 1fr 1fr; padding: 0 20px; gap: 12px; }
+  .band-item + .band-item::before { display: none; }
+  .scroll-indicator { display: none; }
+  .la-marque { padding: 80px 20px; }
+  .marque-split { grid-template-columns: 1fr; gap: 56px; }
+  .marque-quote-block { padding: 32px 24px; }
+  .big-b { font-size: 200px; top: -20px; left: -10px; }
+  .quote-text { font-size: 19px; }
+  .stats-band { padding: 48px 20px; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .projets { padding: 80px 20px; }
+  .section-header { margin-bottom: 48px; }
+  .project-card { min-height: 420px; }
+  .card-content { padding: 28px 24px; }
+  .gold-band { padding: 24px 20px; margin-top: 48px; }
+  .gold-band-pillars { flex-direction: column; gap: 12px; }
+  .gold-band-dot { display: none; }
+  .valeurs { padding: 80px 20px 0; }
+  .values-grid { grid-template-columns: 1fr; gap: 20px; max-width: 480px; }
+  .value-card { padding: 32px 24px; }
+  .quote-block { padding: 40px 24px; margin-top: 56px; }
+  .argumentaire-section { padding: 60px 5%; }
+  .argument-row { grid-template-columns: 1fr; gap: 30px; margin-bottom: 60px; }
+  .argument-row.reversed .argument-image { order: 0; }
+  .argument-row.reversed .argument-content { order: 0; }
+  .image-frame img { height: 260px; }
+  .argument-title { font-size: 24px; }
+  .galerie { padding: 64px 16px 0; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-item--large, .gallery-item--full { grid-column: 1; max-height: 280px; }
+  .gallery-item { aspect-ratio: 16 / 10; }
+  .tabs { gap: 20px; }
+  .tab-btn { font-size: 12px; }
+  .contact { padding: 80px 20px; }
+  .project-choice { grid-template-columns: 1fr; padding: 24px 20px; }
+  .form-wrapper { padding: 32px 20px; }
+  .contact-info { grid-template-columns: 1fr; gap: 32px; padding: 32px 20px; }
+  .footer { padding: 56px 20px 32px; }
+  .footer-main { grid-template-columns: 1fr; gap: 36px; margin-bottom: 40px; }
+  .footer-bottom { flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+  .footer-legal { flex-direction: column; gap: 10px; }
+  .footer-legal-sep { display: none; }
+  .floating-buttons { bottom: 20px; right: 20px; }
+  .btn-whatsapp { width: 52px; height: 52px; }
+  .btn-whatsapp svg { width: 24px; height: 24px; }
+  .btn-back-to-top { width: 38px; height: 38px; }
+  .modal { padding: 36px 24px; }
+  .modal-buttons { flex-direction: column; }
+  .tooltip { display: none; }
+}
+
+@media (max-width: 480px) {
+  .hero-bg { grid-template-columns: 1fr; }
+  .hero-bg-right { display: none; }
+  .hero-seam { display: none; }
+  .hero-band-inner { grid-template-columns: 1fr; gap: 8px; }
+  .band-item { border-bottom: 1px solid rgba(175, 129, 56, 0.1); padding: 12px 0; }
+  .band-item:last-child { border-bottom: none; }
+  .stats-inner { grid-template-columns: 1fr; gap: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ========== MOBILE NAV ========== */
+.mobile-nav-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 12, 14, 0.7);
+  z-index: 9800;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.mobile-nav-backdrop.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 300px;
+  max-width: 90vw;
+  height: 100%;
+  background: var(--charcoal-deep);
+  border-left: 1px solid rgba(175, 129, 56, 0.2);
+  z-index: 9900;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 32px 48px;
+  gap: 0;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mobile-nav.open {
+  transform: translateX(0);
+}
+.mobile-nav-close {
+  align-self: flex-end;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: 1px solid rgba(175, 129, 56, 0.3);
+  color: var(--gold);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.mobile-nav-close:hover {
+  background: rgba(175, 129, 56, 0.1);
+  color: var(--gold-light);
+}
+.mobile-nav-logo {
+  margin-bottom: 40px;
+}
+.mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  flex: 1;
+}
+.mobile-nav-links a {
+  font-weight: 300;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(175, 129, 56, 0.1);
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+.mobile-nav-links a:hover {
+  color: var(--gold);
+  padding-left: 8px;
+}
+.mobile-nav-cta {
+  display: inline-block;
+  margin-top: 32px;
+  background: var(--gold);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 16px 28px;
+  text-decoration: none;
+  text-align: center;
+  transition: background 0.2s ease;
+}
+.mobile-nav-cta:hover {
+  background: var(--gold-light);
+}
+</style>
+</head>
+<body>
+
+<!-- Scroll Progress Bar -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-logo">
+    <img src="logos/logo-immo.webp" alt="Bling Immobilier Logo" style="height: 38px; width: auto;">
+  </div>
+  <div class="navbar-right">
+    <ul class="navbar-links">
+      <li><a href="#marque">La Marque</a></li>
+      <li><a href="#projets">Nos Projets</a></li>
+      <li><a href="#valeurs">Nos Valeurs</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="navbar-cta">Nous contacter</a>
+    <button class="navbar-hamburger" id="menuToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============================================================
+     01 — HERO
+     ============================================================ -->
+<section class="hero" id="accueil">
+  <div class="hero-bg">
+    <div class="hero-bg-left"></div>
+    <div class="hero-bg-right"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-seam"></div>
+  <div class="hero-deco"></div>
+
+  <div class="hero-content">
+    <p class="hero-kicker">Groupe Immobilier Premium — Casablanca</p>
+    <div class="hero-title">
+      <span class="hero-title-bling">Bling</span>
+      <span class="hero-title-immobilier">Immobilier</span>
+    </div>
+    <div class="hero-line"></div>
+    <p class="hero-subtitle">Vivre et travailler dans des espaces conçus avec la même exigence de qualité.</p>
+    <div class="hero-ctas">
+      <a href="landing-page-bling-bousko-2-2-2-2.html" class="cta-card cta-card--primary">
+        <span class="cta-card-title">Bling Bousko →</span>
+        <span class="cta-card-sub">Résidences · Bouskoura</span>
+      </a>
+      <a href="landing-page-bling-offices.html" class="cta-card cta-card--secondary">
+        <span class="cta-card-title">Bling Offices →</span>
+        <span class="cta-card-sub">Bureaux · Casablanca Centre</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span class="scroll-text">SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+
+  <div class="hero-band">
+    <div class="hero-band-inner">
+      <div class="band-item">
+        <div class="band-item-value">Résidentiel & Bureaux</div>
+        <div class="band-item-label">Deux univers, une signature</div>
+      </div>
+      <div class="band-item">
+        <div class="band-item-value">Finitions Premium</div>
+        <div class="band-item-label">Matériaux haut de gamme</div>
+      </div>
+      <div class="band-item">
+        <div class="band-item-value">Sécurité 24h/24</div>
+        <div class="band-item-label">Surveillance & gardiennage</div>
+      </div>
+      <div class="band-item">
+        <div class="band-item-value">Casablanca</div>
+        <div class="band-item-label">Maroc</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Transition -->
+<div class="section-transition-light"></div>
+
+<!-- ============================================================
+     02 — LA MARQUE
+     ============================================================ -->
+<section class="la-marque" id="marque">
+  <div class="marque-intro fade-in-up">
+    <p class="section-kicker">01 — La Marque</p>
+    <h2 class="section-title" style="color: var(--charcoal-deep)">Une signature. Deux univers.</h2>
+    <div class="gold-line"></div>
+    <p class="marque-paragraph">Bling Immobilier regroupe deux univers complémentaires : vivre et travailler dans des espaces conçus avec la même exigence de qualité. Une cohérence de marque rare sur le marché immobilier marocain.</p>
+  </div>
+
+  <div class="marque-split">
+    <div class="marque-quote-block fade-in-up">
+      <span class="big-b">B</span>
+      <div class="quote-content">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">Des projets qui allient confort, valeur et sérénité — c'est la promesse Bling Immobilier.</p>
+        <div class="quote-signature">
+          <span class="quote-signature-line"></span>
+          <span class="quote-signature-text">Bling Immobilier</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="values-list fade-in-up">
+      <div class="value-item">
+        <p class="value-number">01</p>
+        <h3 class="value-title">Excellence sans compromis</h3>
+        <p class="value-text">Chaque projet Bling est développé avec des matériaux premium, des finitions soignées et une attention absolue au détail.</p>
+      </div>
+      <div class="value-item">
+        <p class="value-number">02</p>
+        <h3 class="value-title">Sécurité & Sérénité</h3>
+        <p class="value-text">Vidéosurveillance, gardiennage 24h/24 et contrôle d'accès dans tous nos projets.</p>
+      </div>
+      <div class="value-item">
+        <p class="value-number">03</p>
+        <h3 class="value-title">Localisation stratégique</h3>
+        <p class="value-text">Bouskoura pour la qualité de vie résidentielle, Casablanca centre pour le prestige professionnel.</p>
+      </div>
+      <div class="value-item">
+        <p class="value-number">04</p>
+        <h3 class="value-title">Accompagnement personnalisé</h3>
+        <p class="value-text">De la découverte du projet à la remise des clés, nos équipes vous accompagnent à chaque étape.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats band -->
+<div class="stats-band">
+  <div class="stats-inner">
+    <div class="stat-item fade-in-up">
+      <div class="stat-number" data-target="2">0</div>
+      <div class="stat-label-1">Projets</div>
+      <div class="stat-label-2">phares</div>
+    </div>
+    <div class="stat-item fade-in-up">
+      <div class="stat-number" data-target="200" data-suffix="+">0</div>
+      <div class="stat-label-1">Unités</div>
+      <div class="stat-label-2">disponibles</div>
+    </div>
+    <div class="stat-item fade-in-up">
+      <div class="stat-number" data-target="9000">0</div>
+      <div class="stat-label-1">DH/m²</div>
+      <div class="stat-label-2">prix lancement</div>
+    </div>
+    <div class="stat-item fade-in-up">
+      <div class="stat-number" data-static="24h/24">24h/24</div>
+      <div class="stat-label-1">Sécurité</div>
+      <div class="stat-label-2">& surveillance</div>
+    </div>
+    <div class="stat-item fade-in-up">
+      <div class="stat-number" data-target="100" data-suffix="%">0</div>
+      <div class="stat-label-1">Premium</div>
+      <div class="stat-label-2">garanti</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     03 — NOS PROJETS
+     ============================================================ -->
+<section class="projets" id="projets">
+  <div class="section-header fade-in-up">
+    <p class="section-kicker">02 — Nos Projets</p>
+    <h2 class="section-title" style="color: var(--white)">Deux projets. Une ambition.</h2>
+    <div class="gold-line"></div>
+    <p class="section-subtitle" style="color: rgba(255,255,255,0.6)">Bling Immobilier développe des espaces résidentiels et professionnels avec le même standard d'exigence.</p>
+  </div>
+
+  <div class="cards-wrapper">
+    <div class="project-card project-card--bousko slide-in-left">
+      <div class="project-card-bg"></div>
+      <div class="project-card-overlay"></div>
+      <div class="card-badge">Résidentiel</div>
+      <div class="card-content">
+        <div class="card-logo">
+          <span class="card-logo-bling">Bling</span>
+          <span class="card-logo-sub">BOUSKO</span>
+        </div>
+        <div class="card-line"></div>
+        <p class="card-desc">Résidences premium à Bouskoura — Studios, F2 et F3 avec finitions haut de gamme, espaces verts et sécurité 24h/24.</p>
+        <ul class="card-details">
+          <li><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>Bouskoura, Casablanca</li>
+          <li><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Studios, F2, F3</li>
+          <li><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>À partir de 9 000 DH/m²</li>
+        </ul>
+        <a href="landing-page-bling-bousko-2-2-2-2.html" class="card-cta">Explorer Bling Bousko →</a>
+      </div>
+    </div>
+
+    <div class="center-separator scale-in">
+      <div class="sep-line-top"></div>
+      <div class="sep-circle"><span>B</span></div>
+      <span class="sep-plus">+</span>
+      <div class="sep-line-bottom"></div>
+    </div>
+
+    <div class="project-card project-card--offices slide-in-right">
+      <div class="project-card-bg"></div>
+      <div class="project-card-overlay"></div>
+      <div class="card-badge">Bureaux Premium</div>
+      <div class="card-content">
+        <div class="card-logo">
+          <span class="card-logo-bling">Bling</span>
+          <span class="card-logo-sub">OFFICES</span>
+        </div>
+        <div class="card-line"></div>
+        <p class="card-desc">Plateaux de bureaux haut de gamme au cœur de Casablanca — privés, open space ou plateaux complets, avec finitions architecturales premium.</p>
+        <ul class="card-details">
+          <li><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>Centre-ville, Casablanca</li>
+          <li><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>20m² à 500m²</li>
+          <li><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>Finitions architecturales</li>
+        </ul>
+        <a href="landing-page-bling-offices.html" class="card-cta">Explorer Bling Offices →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="gold-band fade-in-up">
+    <p class="gold-band-label">Ce qui unit nos deux projets :</p>
+    <div class="gold-band-pillars">
+      <span class="gold-band-pillar">Finitions Premium</span>
+      <span class="gold-band-dot">•</span>
+      <span class="gold-band-pillar">Sécurité 24h/24</span>
+      <span class="gold-band-dot">•</span>
+      <span class="gold-band-pillar">Accompagnement Personnalisé</span>
+    </div>
+  </div>
+</section>
+
+<!-- Transition -->
+<div class="section-transition-light"></div>
+
+<!-- ============================================================
+     04 — NOS VALEURS
+     ============================================================ -->
+<section class="valeurs" id="valeurs">
+  <div class="section-header fade-in-up">
+    <p class="section-kicker">03 — Nos Valeurs</p>
+    <h2 class="section-title" style="color: var(--charcoal-deep)">La qualité comme standard</h2>
+    <div class="gold-line"></div>
+    <p class="section-subtitle" style="color: rgba(26,22,23,0.6)">Chaque décision, chaque matériau, chaque espace — pensé avec le même niveau d'exigence.</p>
+  </div>
+
+  <div class="values-grid">
+    <div class="value-card stagger-item">
+      <span class="value-bg-number">01</span>
+      <div class="value-icon">
+        <svg viewBox="0 0 48 48"><polygon points="24,4 28,18 42,18 30,26 34,40 24,31 14,40 18,26 6,18 20,18"/></svg>
+      </div>
+      <div class="value-icon-line"></div>
+      <h3 class="value-card-title">Excellence</h3>
+      <p class="value-card-text">Des matériaux sélectionnés avec soin, des finitions irréprochables et une attention portée à chaque détail.</p>
+    </div>
+
+    <div class="value-card stagger-item">
+      <span class="value-bg-number">02</span>
+      <div class="value-icon">
+        <svg viewBox="0 0 48 48"><path d="M24 4L8 12v10c0 11 7 20 16 22 9-2 16-11 16-22V12L24 4z"/><path d="M17 24l5 5 9-9" stroke-width="2"/></svg>
+      </div>
+      <div class="value-icon-line"></div>
+      <h3 class="value-card-title">Sécurité</h3>
+      <p class="value-card-text">Vidéosurveillance, gardiennage permanent et systèmes d'accès modernes. La tranquillité d'esprit est un luxe que nous incluons.</p>
+    </div>
+
+    <div class="value-card stagger-item">
+      <span class="value-bg-number">03</span>
+      <div class="value-icon">
+        <svg viewBox="0 0 48 48"><path d="M6 24c2-2 5-3 8-3 2 0 4 1 5 2l5 5 5-5c1-1 3-2 5-2 3 0 6 1 8 3"/><path d="M14 21v-6a3 3 0 013-3h0a3 3 0 013 3v3"/><path d="M28 18v-3a3 3 0 013-3h0a3 3 0 013 3v6"/><path d="M11 24v10a4 4 0 004 4h18a4 4 0 004-4V24"/></svg>
+      </div>
+      <div class="value-icon-line"></div>
+      <h3 class="value-card-title">Confiance</h3>
+      <p class="value-card-text">De la réservation à la remise des clés, notre équipe vous accompagne avec transparence et disponibilité.</p>
+    </div>
+  </div>
+
+  <div class="quote-block fade-in-up">
+    <span class="quote-mark-bg">"</span>
+    <p class="quote-block-text">Bling Immobilier, c'est une signature cohérente : des projets qui allient confort, valeur et sérénité.</p>
+    <div class="quote-line-center"></div>
+    <p class="quote-attribution">— Bling Immobilier, Casablanca</p>
+  </div>
+</section>
+
+<!-- Transition -->
+<div class="section-transition-dark"></div>
+
+<!-- ============================================================
+     05 — POURQUOI BLING
+     ============================================================ -->
+<section class="argumentaire-section" id="pourquoi">
+  <div class="section-header fade-in-up">
+    <p class="section-kicker">04 — Pourquoi Bling</p>
+    <h2 class="section-title" style="color: var(--white)">L'excellence dans chaque détail</h2>
+    <div class="gold-line"></div>
+  </div>
+
+  <div class="argument-row slide-in-left">
+    <div class="argument-image">
+      <div class="image-frame">
+        <img src="images/interieur-studio.jpeg" alt="Finitions premium marbre et matériaux nobles" loading="lazy">
+        <span class="corner-deco top-left"></span>
+        <span class="corner-deco bottom-right"></span>
+      </div>
+    </div>
+    <div class="argument-content">
+      <p class="argument-number">01</p>
+      <h3 class="argument-title">Finitions d'exception</h3>
+      <div class="argument-line"></div>
+      <p class="argument-description">Marbre importé, boiseries nobles, robinetterie haut de gamme — chaque matériau est sélectionné pour sa durabilité et son esthétique. Nos finitions reflètent un standard d'excellence que seuls les projets Bling garantissent.</p>
+      <div class="argument-badges">
+        <span class="badge">Bling Bousko</span>
+        <span class="badge">Bling Offices</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="argument-row reversed slide-in-right">
+    <div class="argument-image">
+      <div class="image-frame">
+        <img src="images/batiment-vue-ensemble.png" alt="Système de surveillance et sécurité" loading="lazy">
+        <span class="corner-deco top-left"></span>
+        <span class="corner-deco bottom-right"></span>
+      </div>
+    </div>
+    <div class="argument-content">
+      <p class="argument-number">02</p>
+      <h3 class="argument-title">Sécurité renforcée</h3>
+      <div class="argument-line"></div>
+      <p class="argument-description">Vidéosurveillance 24/7, contrôle d'accès intelligent, gardiennage permanent — la sérénité de nos résidents et occupants est notre priorité absolue.</p>
+      <div class="argument-badges">
+        <span class="badge">Bling Bousko</span>
+        <span class="badge">Bling Offices</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="argument-row slide-in-left">
+    <div class="argument-image">
+      <div class="image-frame">
+        <img src="images/hero-immobilier.jpeg" alt="Accompagnement personnalisé" loading="lazy">
+        <span class="corner-deco top-left"></span>
+        <span class="corner-deco bottom-right"></span>
+      </div>
+    </div>
+    <div class="argument-content">
+      <p class="argument-number">03</p>
+      <h3 class="argument-title">Accompagnement sur mesure</h3>
+      <div class="argument-line"></div>
+      <p class="argument-description">De la découverte à la remise des clés, un conseiller dédié vous guide à chaque étape. Notre approche personnalisée garantit une expérience fluide, transparente et à la hauteur de vos attentes.</p>
+      <div class="argument-badges">
+        <span class="badge">Bling Bousko</span>
+        <span class="badge">Bling Offices</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Transition -->
+<div class="section-transition-light"></div>
+
+<!-- ============================================================
+     06 — GALERIE
+     ============================================================ -->
+<section class="galerie" id="galerie">
+  <div class="section-header fade-in-up">
+    <p class="section-kicker">05 — Nos Réalisations</p>
+    <h2 class="section-title" style="color: var(--charcoal-deep)">Deux projets. Une signature.</h2>
+    <div class="gold-line"></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-filter="tout">Tout</button>
+    <button class="tab-btn" data-filter="bousko">Bling Bousko</button>
+    <button class="tab-btn" data-filter="offices">Bling Offices</button>
+  </div>
+
+  <div class="gallery-grid" id="galleryGrid">
+    <div class="gallery-item gallery-item--large" data-category="bousko">
+      <span class="gallery-tag">Résidentiel</span>
+      <img src="images/render-bousko-exterieur.png" alt="Bling Bousko — Résidence premium" loading="lazy">
+      <div class="gallery-overlay"><div class="gallery-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></div></div>
+      <span class="gallery-label">Bling Bousko</span>
+    </div>
+    <div class="gallery-item" data-category="offices">
+      <span class="gallery-tag">Bureaux</span>
+      <img src="images/hero-offices.jpeg" alt="Bling Offices — Open space" loading="lazy">
+      <div class="gallery-overlay"><div class="gallery-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></div></div>
+      <span class="gallery-label">Bling Offices</span>
+    </div>
+    <div class="gallery-item" data-category="bousko">
+      <span class="gallery-tag">Résidentiel</span>
+      <img src="images/appartement-f3-c.jpeg" alt="Bling Bousko — Salle de bain marbre" loading="lazy">
+      <div class="gallery-overlay"><div class="gallery-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></div></div>
+      <span class="gallery-label">Bling Bousko</span>
+    </div>
+    <div class="gallery-item" data-category="bousko">
+      <span class="gallery-tag">Résidentiel</span>
+      <img src="images/appartement-f3-b.jpeg" alt="Bling Bousko — Salon meublé" loading="lazy">
+      <div class="gallery-overlay"><div class="gallery-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></div></div>
+      <span class="gallery-label">Bling Bousko</span>
+    </div>
+    <div class="gallery-item" data-category="offices">
+      <span class="gallery-tag">Bureaux</span>
+      <img src="images/hero-immobilier.jpeg" alt="Bling Offices — Bureau privatif" loading="lazy">
+      <div class="gallery-overlay"><div class="gallery-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></div></div>
+      <span class="gallery-label">Bling Offices</span>
+    </div>
+    <div class="gallery-item gallery-item--full" data-category="offices">
+      <span class="gallery-tag">Bureaux</span>
+      <img src="images/hero-offices.jpeg" alt="Bling Offices — Vue extérieure" loading="lazy">
+      <div class="gallery-overlay"><div class="gallery-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></div></div>
+      <span class="gallery-label">Bling Offices</span>
+    </div>
+  </div>
+</section>
+
+<!-- Ticker band -->
+<div class="ticker-band">
+  <div class="ticker-track">
+    <span class="ticker-text">BLING BOUSKO  •  BLING OFFICES  •  FINITIONS PREMIUM  •  CASABLANCA  •  SÉCURITÉ 24H/24  •  EXCELLENCE IMMOBILIÈRE  •&nbsp;</span>
+    <span class="ticker-text">BLING BOUSKO  •  BLING OFFICES  •  FINITIONS PREMIUM  •  CASABLANCA  •  SÉCURITÉ 24H/24  •  EXCELLENCE IMMOBILIÈRE  •&nbsp;</span>
+    <span class="ticker-text">BLING BOUSKO  •  BLING OFFICES  •  FINITIONS PREMIUM  •  CASABLANCA  •  SÉCURITÉ 24H/24  •  EXCELLENCE IMMOBILIÈRE  •&nbsp;</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     07 — CONTACT
+     ============================================================ -->
+<section class="contact" id="contact">
+  <div class="section-header fade-in-up">
+    <p class="section-kicker">06 — Contact</p>
+    <h2 class="section-title" style="color: var(--white)">Parlons de votre projet</h2>
+    <p class="section-subtitle" style="color: rgba(255,255,255,0.55)">Résidentiel ou bureaux — notre équipe vous guide vers le projet qui vous correspond.</p>
+  </div>
+
+  <div class="project-choice">
+    <div class="choice-card selected" id="choiceResidentiel" onclick="selectChoice('residentiel')">
+      <div class="choice-radio"></div>
+      <div class="choice-icon">
+        <svg viewBox="0 0 32 32"><path d="M4 28V14L16 4l12 10v14"/><rect x="12" y="18" width="8" height="10"/><path d="M4 28h24"/></svg>
+      </div>
+      <div class="choice-title">Je cherche un logement</div>
+      <div class="choice-sub">Studios, F2, F3 à Bouskoura</div>
+    </div>
+    <div class="choice-card" id="choiceBureaux" onclick="selectChoice('bureaux')">
+      <div class="choice-radio"></div>
+      <div class="choice-icon">
+        <svg viewBox="0 0 32 32"><rect x="6" y="4" width="20" height="24" rx="1"/><line x1="10" y1="10" x2="14" y2="10"/><line x1="18" y1="10" x2="22" y2="10"/><line x1="10" y1="16" x2="14" y2="16"/><line x1="18" y1="16" x2="22" y2="16"/><line x1="10" y1="22" x2="14" y2="22"/><line x1="18" y1="22" x2="22" y2="22"/><path d="M6 28h20"/></svg>
+      </div>
+      <div class="choice-title">Je cherche un espace professionnel</div>
+      <div class="choice-sub">Bureaux privatifs à Casablanca Centre</div>
+    </div>
+  </div>
+
+  <div class="form-wrapper">
+    <form id="contactForm" onsubmit="return false;">
+      <div class="form-group">
+        <label class="form-label">Nom complet</label>
+        <input type="text" class="form-input" placeholder="Votre nom et prénom" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Téléphone</label>
+        <input type="tel" class="form-input" placeholder="06 XX XX XX XX" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" placeholder="votre@email.com" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Votre besoin</label>
+        <textarea class="form-textarea" placeholder="Décrivez brièvement votre projet..."></textarea>
+      </div>
+      <label class="form-checkbox">
+        <input type="checkbox">
+        <span>Je souhaite recevoir les informations sur les deux projets</span>
+      </label>
+      <button type="submit" class="btn-submit">Envoyer ma demande <span class="arrow">→</span></button>
+      <p class="form-note">Un conseiller Bling vous contacte sous 24h</p>
+    </form>
+  </div>
+
+  <div class="contact-info">
+    <div class="info-col">
+      <span class="info-col-title">Groupe</span>
+      <div class="info-item">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        <a href="tel:+212633442324">06 33 44 23 24</a>
+      </div>
+      <div class="info-item">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2 4 12 13 22 4"/></svg>
+        <a href="mailto:contact@blingimmo.com">contact@blingimmo.com</a>
+      </div>
+    </div>
+    <div class="info-col">
+      <span class="info-badge">Résidentiel</span>
+      <div class="info-item">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        <span>06 33 44 23 24</span>
+      </div>
+      <div class="info-item">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        <span>Bouskoura, Casablanca</span>
+      </div>
+    </div>
+    <div class="info-col">
+      <span class="info-badge">Bureaux</span>
+      <div class="info-item">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        <span>06 47 47 37 64</span>
+      </div>
+      <div class="info-item">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        <span>Centre-ville, Casablanca</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="social-section">
+    <div class="social-sep"></div>
+    <div class="social-links">
+      <a href="#" class="social-link" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M16 3.13a6 6 0 016 6v5.74a6 6 0 01-6 6H8a6 6 0 01-6-6V9.13a6 6 0 016-6h8zm-4 4.87a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6zm5.25-3.5a1.25 1.25 0 100 2.5 1.25 1.25 0 000-2.5z"/></svg></a>
+      <a href="#" class="social-link" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3V2z"/></svg></a>
+      <a href="https://wa.me/212633442324" class="social-link" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+    </div>
+    <p class="hours">Lun–Sam : 9h00 – 18h00</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     08 — FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <img src="logos/logo-immo.webp" alt="Bling Immobilier Logo" style="height: 38px; width: auto;">
+      </div>
+      <p class="footer-desc">Groupe immobilier premium au Maroc, développant des espaces résidentiels et professionnels avec la même exigence de qualité.</p>
+      <div class="footer-social">
+        <a href="#" class="social-icon" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M16 3.13a6 6 0 016 6v5.74a6 6 0 01-6 6H8a6 6 0 01-6-6V9.13a6 6 0 016-6h8zm-4 4.87a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6zm5.25-3.5a1.25 1.25 0 100 2.5 1.25 1.25 0 000-2.5z"/></svg></a>
+        <a href="#" class="social-icon" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3V2z"/></svg></a>
+        <a href="https://wa.me/212633442324" class="social-icon" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <div class="footer-column-header">
+        <div class="footer-column-title"><span class="brand-name">Bling</span> <span class="brand-sub">BOUSKO</span></div>
+        <div class="footer-column-line"></div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#">Accueil Bousko</a></li>
+        <li><a href="#">Le Projet</a></li>
+        <li><a href="#">Appartements</a></li>
+        <li><a href="#">Localisation</a></li>
+        <li><a href="#">Prendre RDV ↗</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <div class="footer-column-header">
+        <div class="footer-column-title"><span class="brand-name">Bling</span> <span class="brand-sub">OFFICES</span></div>
+        <div class="footer-column-line"></div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#">Accueil Offices</a></li>
+        <li><a href="#">Le Projet</a></li>
+        <li><a href="#">Espaces disponibles</a></li>
+        <li><a href="#">Prestations</a></li>
+        <li><a href="#">Réserver une visite ↗</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h3 class="footer-contact-title">Nous contacter</h3>
+      <ul class="footer-contact-list">
+        <li class="footer-contact-item"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2 4 12 13 22 4"/></svg><a href="mailto:contact@blingimmo.com">contact@blingimmo.com</a></li>
+        <li class="footer-contact-item"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg><a href="tel:+212633442324">06 33 44 23 24</a></li>
+        <li class="footer-contact-item"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg><a href="tel:+212647473764">06 47 47 37 64</a></li>
+        <li class="footer-contact-item"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Casablanca, Maroc</span></li>
+        <li class="footer-contact-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Lun–Sam : 9h–18h</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-separator"></div>
+
+  <div class="footer-bottom">
+    <span>© 2024 Bling Immobilier. Tous droits réservés.</span>
+    <div class="footer-bottom-badges">
+      <span class="footer-badge">Bling Bousko</span>
+      <span class="footer-badge">Bling Offices</span>
+    </div>
+    <div class="footer-legal">
+      <a href="#">Mentions légales</a>
+      <span class="footer-legal-sep">|</span>
+      <a href="#">Confidentialité</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     MOBILE NAV OVERLAY
+     ============================================================ -->
+<div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Navigation mobile">
+  <button class="mobile-nav-close" id="mobileNavClose" aria-label="Fermer le menu">&times;</button>
+  <div class="mobile-nav-logo">
+    <img src="logos/logo-immo.webp" alt="Bling Immobilier" style="height: 32px; width: auto;">
+  </div>
+  <nav class="mobile-nav-links">
+    <a href="#marque" onclick="closeMobileNav()">La Marque</a>
+    <a href="#projets" onclick="closeMobileNav()">Nos Projets</a>
+    <a href="#valeurs" onclick="closeMobileNav()">Nos Valeurs</a>
+    <a href="#galerie" onclick="closeMobileNav()">Galerie</a>
+    <a href="#contact" onclick="closeMobileNav()">Contact</a>
+  </nav>
+  <a href="#contact" class="mobile-nav-cta" onclick="closeMobileNav()">Nous contacter</a>
+</div>
+<div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+
+<!-- ============================================================
+     FLOATING BUTTONS
+     ============================================================ -->
+<div class="floating-buttons">
+  <button class="btn-back-to-top" id="backToTop" aria-label="Retour en haut">
+    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+  <a href="https://wa.me/212633442324" class="btn-whatsapp" aria-label="WhatsApp">
+    <span class="tooltip">Parler à un conseiller</span>
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<!-- ============================================================
+     POPUP MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Fermer">&times;</button>
+    <div class="modal-badge-tag">Découvrez nos projets</div>
+    <h2 class="modal-title">Quel est votre projet ?</h2>
+    <p class="modal-subtitle">Logement à Bouskoura ou bureaux à Casablanca — nous avons ce qu'il vous faut.</p>
+    <div class="modal-line"></div>
+    <div class="modal-buttons">
+      <a href="#projets" class="modal-btn-primary" onclick="hideModal()">Bling Bousko →</a>
+      <a href="#projets" class="modal-btn-secondary" onclick="hideModal()">Bling Offices →</a>
+    </div>
+    <button class="modal-dismiss" id="modalDismiss">Ou restez sur la page holding ↓</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script>
+(function() {
+  // Scroll Progress
+  var progressBar = document.getElementById('scrollProgress');
+  function updateProgress() {
+    var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = progress + '%';
+    if (scrollTop === 0) progressBar.classList.add('hidden');
+    else progressBar.classList.remove('hidden');
+  }
+
+  // Navbar scroll
+  var navbar = document.getElementById('navbar');
+  function updateNavbar() {
+    var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    if (scrollTop > 80) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  }
+
+  // Back to top
+  var backToTop = document.getElementById('backToTop');
+  function updateBackToTop() {
+    var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    if (scrollTop > 500) backToTop.classList.add('visible');
+    else backToTop.classList.remove('visible');
+  }
+  backToTop.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Unified scroll handler
+  var ticking = false;
+  window.addEventListener('scroll', function() {
+    if (!ticking) {
+      requestAnimationFrame(function() {
+        updateProgress();
+        updateNavbar();
+        updateBackToTop();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+  updateProgress();
+  updateNavbar();
+  updateBackToTop();
+
+  // Popup Modal (40s delay or exit intent)
+  var modalOverlay = document.getElementById('modalOverlay');
+  var modalClose = document.getElementById('modalClose');
+  var modalDismiss = document.getElementById('modalDismiss');
+  var modalShown = false;
+
+  function showModal() {
+    if (modalShown) return;
+    modalShown = true;
+    modalOverlay.classList.add('visible');
+  }
+
+  window.hideModal = function() {
+    modalOverlay.classList.remove('visible');
+  };
+
+  setTimeout(showModal, 40000);
+
+  document.addEventListener('mouseleave', function(e) {
+    if (e.clientY <= 0) showModal();
+  });
+
+  modalClose.addEventListener('click', hideModal);
+  modalDismiss.addEventListener('click', hideModal);
+  modalOverlay.addEventListener('click', function(e) {
+    if (e.target === modalOverlay) hideModal();
+  });
+
+  // Scroll reveal animations
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-in-up, .slide-in-left, .slide-in-right, .scale-in, .stagger-item').forEach(function(el) {
+      observer.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.fade-in-up, .slide-in-left, .slide-in-right, .scale-in, .stagger-item').forEach(function(el) {
+      el.classList.add('visible');
+    });
+  }
+
+  // Count-up animation for stats
+  var statNumbers = document.querySelectorAll('.stat-number[data-target]');
+  var animated = new Set();
+
+  function animateCounter(el) {
+    if (animated.has(el)) return;
+    animated.add(el);
+    var target = parseInt(el.dataset.target);
+    var suffix = el.dataset.suffix || '';
+    var duration = 2000;
+    var startTime = null;
+
+    function step(timestamp) {
+      if (!startTime) startTime = timestamp;
+      var progress = Math.min((timestamp - startTime) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var current = Math.floor(eased * target);
+      if (target >= 1000) {
+        el.textContent = current.toLocaleString('fr-FR') + suffix;
+      } else {
+        el.textContent = current + suffix;
+      }
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = (target >= 1000 ? target.toLocaleString('fr-FR') : target) + suffix;
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  if ('IntersectionObserver' in window && statNumbers.length) {
+    var statsObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          statsObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    statNumbers.forEach(function(el) { statsObserver.observe(el); });
+  }
+
+  // Gallery tabs
+  var tabs = document.querySelectorAll('.tab-btn');
+  var items = document.querySelectorAll('.gallery-item');
+  tabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      tabs.forEach(function(t) { t.classList.remove('active'); });
+      tab.classList.add('active');
+      var filter = tab.dataset.filter;
+      items.forEach(function(item) {
+        if (filter === 'tout' || item.dataset.category === filter) {
+          item.style.display = '';
+          item.style.opacity = '1';
+          item.style.transform = 'scale(1)';
+        } else {
+          item.style.opacity = '0';
+          item.style.transform = 'scale(0.95)';
+          setTimeout(function() { item.style.display = 'none'; }, 300);
+        }
+      });
+    });
+  });
+
+  // Contact choice
+  window.selectChoice = function(type) {
+    document.querySelectorAll('.choice-card').forEach(function(card) {
+      card.classList.remove('selected');
+    });
+    if (type === 'residentiel') {
+      document.getElementById('choiceResidentiel').classList.add('selected');
+    } else {
+      document.getElementById('choiceBureaux').classList.add('selected');
+    }
+  };
+
+  // Mobile nav
+  var menuToggle = document.getElementById('menuToggle');
+  var mobileNav = document.getElementById('mobileNav');
+  var mobileNavClose = document.getElementById('mobileNavClose');
+  var mobileNavBackdrop = document.getElementById('mobileNavBackdrop');
+
+  function openMobileNav() {
+    mobileNav.classList.add('open');
+    mobileNavBackdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  window.closeMobileNav = function() {
+    mobileNav.classList.remove('open');
+    mobileNavBackdrop.classList.remove('open');
+    document.body.style.overflow = '';
+  };
+
+  if (menuToggle) menuToggle.addEventListener('click', openMobileNav);
+  if (mobileNavClose) mobileNavClose.addEventListener('click', window.closeMobileNav);
+  if (mobileNavBackdrop) mobileNavBackdrop.addEventListener('click', window.closeMobileNav);
+})();
+</script>
+
+</body>
+</html>
